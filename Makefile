@@ -1,3 +1,3 @@
 .PHONY: dev
 dev:
-	bundle exec jekyll serve --livereload
+	python3 -m http.server 8000
