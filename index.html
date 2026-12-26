@@ -111,10 +111,13 @@ h1 output::after{content:"";display:inline-block;width:.5em;height:.12em;margin-
 
 /* Tools */
 .tools{display:grid;grid-template-columns:7fr 5fr}
-.tools a{text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;gap:36px;min-height:460px;padding:clamp(36px,5vw,72px) max(16px,5vw)}
+.tools>*{text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;gap:36px;min-height:460px;padding:clamp(36px,5vw,72px) max(16px,5vw)}
 .tools .lede{max-width:50ch}
 .tools h2{font-size:clamp(28px,3.4vw,46px)}
-.tools a:hover h2{text-decoration:underline}
+.tools h2 a{text-decoration:none}
+/* The title's link covers the whole block; the links in the text stay on top. */
+.pass{position:relative}.pass h2 a::after{content:"";position:absolute;inset:0}.pass p a{position:relative}
+.tools>a:hover h2,.tools h2 a:hover{text-decoration:underline}
 .brb{background:radial-gradient(60% 80% at 0 0,#ff6b5b47,#0000),radial-gradient(60% 80% at 100% 100%,#ffc94a38,#0000),#13111c;color:#f7f0e4}
 .brb div{display:flex;gap:.09em;padding-top:.3em;font:800 clamp(110px,17vw,260px)/.9 Hop,sans-serif;letter-spacing:-.02em}
 .brb i{font-style:normal;color:var(--c);transform-origin:50% 92%;text-shadow:0 .025em 0 color-mix(in oklab,var(--c),black 30%),0 .05em 0 color-mix(in oklab,var(--c),black 45%);animation:hop 2.2s calc(var(--n)*.2s) infinite}
@@ -158,7 +161,7 @@ footer span,footer a{padding:10px 0}
 @media(max-width:820px){
   .cast{height:auto}.cast img{height:auto;flex:var(--f) 1 0;margin-inline:-1%}
   #read,#make,#about,.tools{grid-template-columns:minmax(0,1fr)}
-  .tools a{min-height:340px}
+  .tools>*{min-height:340px}
   .script a{width:max(var(--w),86%)}
   #make>div:first-child{padding-bottom:0}
 }
@@ -199,6 +202,7 @@ footer span,footer a{padding:10px 0}
     <div>
       <h2>A place to study the Quran</h2>
       <p class="lede">Arabic text with Indonesian translation, down to the meaning and root of each word. The hadith side holds 38,102 narrations from nine collections.</p>
+      <p class="lede">In 2019 I also added the Indonesian Tafsir Jalalain to two open datasets by Rio Astamal: <a href="https://github.com/yusufRahmatullah/quran-text">quran-text</a>, with a file for each verse, and <a href="https://github.com/yusufRahmatullah/quran-json">quran-json</a>, with a file for each surah.</p>
     </div>
     <ul class="menu" id="menu"></ul>
   </section>
@@ -223,10 +227,10 @@ footer span,footer a{padding:10px 0}
       <div aria-hidden="true"><i style="--c:#ff6b5b;--n:0;--t:-7deg">B</i><i style="--c:#ffc94a;--n:1;--t:5deg">R</i><i style="--c:#4fd6b0;--n:2;--t:-4deg">B</i></div>
       <span><h2>Be right back screen</h2><p class="lede">Leave it on your monitor. It counts how long you have been away.</p></span>
     </a>
-    <a class="pass" href="https://www.anakarwin.web.id/public/passgen">
+    <div class="pass">
       <div aria-hidden="true">••••</div>
-      <span><h2>Password generator</h2><p class="lede">I never trusted password managers to hold my passwords, so this one holds none. Remember one master key, type what it is for, such as Gmail or Facebook, and get the same 64-character password every time.</p></span>
-    </a>
+      <span><h2><a href="https://www.anakarwin.web.id/public/passgen">Password generator</a></h2><p class="lede">I never trusted password managers to hold my passwords, so this one holds none. Remember one master key, type what it is for, such as Gmail or Facebook, and get the same 64-character password every time.</p><p class="lede">The code from 2019 is public: the <a href="https://github.com/yusufRahmatullah/passgen">JavaScript original</a> and a <a href="https://github.com/yusufRahmatullah/gopass">Go package</a>.</p></span>
+    </div>
   </section>
 
   <section class="pad" id="about">
@@ -250,7 +254,7 @@ const $=id=>document.getElementById(id);
 const age=['Redaction','R10','R20','R35','R50'];
 let stop=0,chosen=-1;
 
-$('disc').innerHTML=works.map((w,i)=>`<button type="button" data-i="${i}" aria-label="${w.name}" style="--g:${w.ground};--i:${w.ink};--p:${w.pos||'50% 50%'}">${w.img?`<img src="${w.img}" alt="">`:w.ar?`<span class="face" lang="ar">${w.ar}</span>`:`<span class="face${w.links?' full':w.face==='BRB'?' hop':''}">${w.svg||w.face}</span>`}</button>`).join('');
+$('disc').innerHTML=works.map((w,i)=>`<button type="button" data-i="${i}" aria-label="${w.name}" style="--g:${w.ground};--i:${w.ink};--p:${w.pos||'50% 50%'}">${w.img?`<img src="${w.img}" alt="">`:w.ar?`<span class="face" lang="ar">${w.ar}</span>`:`<span class="face${w.full?' full':w.face==='BRB'?' hop':''}">${w.svg||w.face}</span>`}</button>`).join('');
 $('radii').innerHTML=stops.map(({r},i)=>`<label><input type="radio" name="radius" id="r${r}" value="${i}"${i?'':' checked'}>${r}</label>`).join('');
 const dots=[...$('disc').children];
 

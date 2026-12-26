@@ -2,7 +2,8 @@
 
 Yusuf's personal page: one static page that shows everything he has built. No build step and no
 framework. GitHub Pages serves the root of `master` as is (`.nojekyll` turns Jekyll off), so a push to
-`master` is a deploy. This repo is public: never write private details, tokens or email in it.
+`master` is a deploy. This repo is public: never write private details, tokens or email in it, and commit with
+the personal email that the other personal repos use, not the work one from the global git config.
 
 `make dev` serves it on http://localhost:8000.
 
@@ -22,6 +23,8 @@ framework. GitHub Pages serves the root of `master` as is (`.nojekyll` turns Jek
    - https://www.anakarwin.web.id/ : the menus. Some link to the other sites.
    - https://anakarwin-code-jr.vercel.app/courses/index.json : courses, with `steps` as the puzzle count.
    - https://anime-char-builder.vercel.app/
+   - https://github.com/yusufRahmatullah?tab=repositories : public code worth a link. Check whether a repo is
+     a fork, and what Yusuf added, before calling it his.
 2. Tell the user what is new, changed or gone before editing.
 3. Edit `works.js`:
    - New game: add a `game(...)` line; it joins the circle and the games section by itself. The picture goes in
@@ -53,6 +56,8 @@ areas by heart.
   headline only; at small sizes it looks like a bug.
 - Games are equal squares, newest first: 6 across, 4 on a tablet, 3 on a phone. Yusuf found bigger
   pictures too large next to the other sections.
+- `quran-text` and `quran-json` are forks of Rio Astamal's repos. Yusuf added the Tafsir Jalalain, so the
+  page credits Rio and claims only that. `quran-notes` is empty and is not linked.
 - The three oldest works were built without AI, and the page says so.
 
 ## Design rules
