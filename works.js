@@ -36,12 +36,13 @@ const courses=[
 
 // The circle. Order does not matter: they are sorted by since.
 const works=[
-  game('2026-12-25','last-shift','Last Shift','Odd guns against a robot horde. Needs a computer.','#eda27c','#3b0f0c','50% 60%'),
+  game('2026-12-26','barisan-pahlawan','Barisan Pahlawan','Lead a line of heroes on one rope through the fog.','#b7b3c9','#231a33'),
+  {...game('2026-12-25','last-shift','Last Shift','Odd guns against a robot horde. Needs a computer.','#eda27c','#3b0f0c','50% 60%'),href:'https://last-shift-phi.vercel.app/'},
   game('2026-12-25','snow-trails','Snow Trails','Tread trails, and keep the villages joined until spring.','#cfe3f1','#3a2a22'),
   game('2026-12-25','oasis','Oasis','Ride the dunes. Dig up the springs. Bring back the rain.','#e9c08a','#1f3b1c'),
   game('2026-12-24','high-pasture','High Pasture','Be the sheepdog. Bring the flock over the fells.','#9bb35a','#141c0a','78% 50%'),
   game('2026-12-24','far-isles','Far Isles','Sail an endless sea.','#175f86','#fff3e6'),
-  game('2026-12-20','sky-swing','Sky Swing','Swing between the towers. Needs a computer.','#8fc0e6','#1d2733'),
+  game('2026-12-20','sky-swing','Sky Swing','Swing between the towers.','#8fc0e6','#1d2733'),
   game('2026-12-20','plus-minus-game','Plus Minus','Shoot the gates, grow the squad.','#23304d','#d8ecff','50% 15%'),
   game('2026-12-19','planet-cracker','Planet Cracker','Break planets apart, one cell at a time.','#f0566a','#1c0710','70% 60%'),
   game('2026-12-19','moss-warden','Moss Warden','Hold the undergrowth for ten minutes.','#1f2f22','#cfe8a0','75% 50%'),
@@ -61,7 +62,7 @@ const works=[
 
 // The five radii. from: the oldest day this radius shows. k: size of the big circle.
 const stops=[
-  {r:7,area:154,k:.7,from:'2026-12-24',text:'Inside are the five games I finished on 24 and 25 December 2026.'},
+  {r:7,area:154,k:.7,from:'2026-12-24',text:'Inside are the six games I finished from 24 to 26 December 2026.'},
   {r:14,area:616,k:.8,from:'2026-12-01',text:'That reaches back to the start of December 2026: five more games.'},
   {r:21,area:1386,k:.88,from:'2026-11-01',text:'Now you can see November 2026 too, when the character builder and the small tools arrived.'},
   {r:28,area:2464,k:.95,from:'2026-07-01',text:'This goes back to July 2026. It adds the Quran and hadith readers, the coding courses and the first two games.'},

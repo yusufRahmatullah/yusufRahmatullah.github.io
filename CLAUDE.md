@@ -38,7 +38,7 @@ the personal email that the other personal repos use, not the work one from the 
    5 circles), and 35 is everything. Each text must match what that radius really adds.
 5. Run `node tools/pack.mjs`. It stops if a picture is missing, then prints the counts.
 6. Correct the counts written by hand:
-   - `index.html`: "Twelve games", "Ten of them also play on a phone", "154 puzzles", "Six courses",
+   - `index.html`: "Thirteen games", "Twelve of them also play on a phone", "154 puzzles", "Six courses",
      "38,102 narrations from nine collections".
    - `works.js`: "Six courses and 154 puzzles".
 7. Check it in a browser at 1440, 720 and 390 px: no sideways scroll, no broken picture, every radius,
